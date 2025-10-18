@@ -1,0 +1,228 @@
+{
+  "global": {
+    "app_name": "ONESHOT",
+    "brand_slogan": "Otu Shot. Otu Odogwu.",
+    "welcome": "Nnukwu Odogwu, tebụl gị na-eche gị.",
+    "lets_go": "Ka anyị gawa!",
+    "cancel": "Hapụ ya",
+    "close": "Mechie",
+    "continue": "Gaa n'ihu",
+    "save": "Chekwaa",
+    "back": "Laghachi"
+  },
+  "auth": {
+    "onboarding_headline": "Egwu na-ele gị. Gosi na ị bụ Odogwu.",
+    "onboarding_sub": "Ọ dịghị onye na-ezute bench ebe a — naanị ndị egwuregwu. Kedu aha gị?",
+    "otp_prompt": "Tinye koodu anyị zitere. Mee ngwa ngwa.",
+    "otp_error": "Koodu ezighi ezi. Gbalịa ọzọ.",
+    "nickname_prompt": "Họrọ aha nke ga-eme ka gị pụta ìhè. Mee ka ọ bụrụ Odogwu.",
+    "avatar_prompt": "Họrọ avatar gị. Ka obodo mara na ị batara.",
+    "calibration_intro": "Mee ọkụ: jụọ bọọlụ iri. Ka anyị hụ nka gị.",
+    "calibration_done": "Agaala calibration. Ị dị njikere.",
+    "login_cta": "Banye n'Arena",
+    "signup_cta": "Debanye & Jide Ogo gị",
+    "phone_required": "Tinye nọmba ekwentị gị",
+    "phone_invalid": "Tinye nọmba ekwentị Naijiria ziri ezi",
+    "otp_required": "Tinye koodu nkwenye",
+    "otp_invalid": "Tinye koodu 6-digit ziri ezi",
+    "otp_send_failed": "E zigaghị OTP",
+    "otp_send_error": "E zigaghị OTP. Gbalịa ọzọ.",
+    "verification_failed": "Nkwenye dara ada. Gbalịa ọzọ.",
+    "sending": "Na-eziga...",
+    "send_code": "Ziga Koodu",
+    "verifying": "Na-enyocha..."
+  },
+  "navigation": {
+    "home": "Home",
+    "challenges": "Challenges",
+    "tournaments": "Tournaments",
+    "crews": "Crews",
+    "profile": "Profile",
+    "wallet": "Wallet",
+    "venues": "Venues",
+    "chat": "Chat",
+    "notifications": "Notifications",
+    "settings": "Settings",
+    "more": "More",
+    "console": "Console"
+  },
+  "dashboard": {
+    "celebration_win": "Ị meriri! Ekele, nwa m!",
+    "celebration_achievement": "Achievement ọhụrụ emeghere! Ị dị oke!",
+    "celebration_levelup": "Level up! Ị na-akawanye mma!",
+    "admin_panel": "Admin Panel",
+    "attendant_console": "Attendant Console",
+    "agent_dashboard": "Agent Dashboard"
+  },
+  "home": {
+    "dashboard_greet": "Kedu {nickname}? Ụbọchị taa bụ nke gị!",
+    "wallet_balance": "Ego n'aka",
+    "wallet_topup": "Tinye Ego n'aka",
+    "wallet_withdraw": "Weghachite Ego",
+    "quick_play": "Egwuregwu Ngwa",
+    "join_crew": "Jikọọ na Ndị otu",
+    "view_leaderboard": "Lee ndị Kasị Elu",
+    "book_table": "Jide Tebụl",
+    "challenge_someone": "Kpọrọ Onye Imegide",
+    "feed_title": "Akụkọ Hype",
+    "feed_empty": "Enweghị mmegharị? Mee ka mkpọtụ dị."
+  },
+  "booking": {
+    "calendar_title": "Họrọ oge gị — ejighị oge mee ihe.",
+    "slot_booked": "Tebụl e jidere. Hụ gị {time}.",
+    "booking_confirm": "Kwado Booking",
+    "booking_success": "Kwadoro! Tebụl gị na-eche gị.",
+    "booking_fail": "Booking dara. Gbalịa ọzọ.",
+    "waitlist_join": "Tebụl niile jupụtara? Jikọọ na waitlist — anyị ga-akpọ gị.",
+    "upsell_pro_cue": "Melite gaa Pro Cue maka ₦{amount}",
+    "upsell_night_owl": "Night Owl – 15% mbelata mgbe 10PM gafere",
+    "qr_ticket": "Gosi QR a na ọnụ ụzọ. Tebụl gị na-eche."
+  },
+  "wallet": {
+    "fund_wallet": "Tinye ego site na Paystack, Flutterwave, ma ọ bụ Monnify.",
+    "choose_amount": "Ego ole ị na-etinye?",
+    "withdraw_cash": "Weghachite Mmeri",
+    "transfer_user": "Zipu Ego Nye Onye Ọzọ",
+    "transaction_history": "Lee Transactions gị",
+    "payment_success": "Wallet e juputara. Ị dị njikere!",
+    "payment_failed": "Ịkwụ ụgwọ dara. Gbalịa ọzọ.",
+    "no_data": "Enweghị data? Jiri USSD ma ọ bụ SMS.",
+    "rate_limit": "Chere ntakịrị — turn gị na-abịa.",
+    "escrow_notice": "Ego ejidere maka challenge. Onye merie ga-ebu ya."
+  },
+  "challenge": {
+    "challenge_title": "Tinye Challenge",
+    "pick_opponent": "Ònye ka ị na-akpọ?",
+    "stake_prompt": "Stake ole?",
+    "insurance_toggle": "Tinye Insurance (n'ebe ihe agaghị eme)",
+    "challenge_sent": "Challenge e zigara. Anyị na-echere nzaghachi.",
+    "challenge_received": "{name} kpọrọ gị. Ị ga-eme ma ọ bụ laghachi?",
+    "accept": "Kwado & Gwuo",
+    "decline": "Jụ ya",
+    "counter": "Gbanwee Offer",
+    "pending": "Na-echere onye megide…",
+    "in_play": "Egwuregwu amalitela!",
+    "completed": "Match gwusila. Onye merie ga-ebu ya.",
+    "disputed": "Nsogbu pụtara. Admin na-enyocha.",
+    "expired": "Challenge agwụla. Mee ọzọ.",
+    "result_win": "Ị meriri! Were ego gị.",
+    "result_lose": "Ị tufuru. Laghachi ike.",
+    "challenge_history": "Lee Challenges gara aga"
+  },
+  "crew": {
+    "crew_home": "Ndị otu gị",
+    "join_crew": "Jikọọ na Crew",
+    "create_crew": "Mepụta Crew gị",
+    "crew_war": "Malite Crew War",
+    "crew_leaderboard": "Top Crews",
+    "invite_friends": "Kpọrọ Ndị Enyi",
+    "crew_feed": "Banter Crew",
+    "crew_chat": "Chat Crew",
+    "crew_perks": "Meghee Crew Perks",
+    "crew_challenge": "Kpọrọ Crew ọzọ"
+  },
+  "tournament": {
+    "tournament_list": "Tournaments niile",
+    "register": "Register Ugbu a",
+    "bracket_view": "Lee Bracket",
+    "live_updates": "Live Scores",
+    "winner_announcement": "Nnukwu Onye merie: {name} — Respect!",
+    "tourney_leaderboard": "Tournament Rankings",
+    "tourney_joined": "Ị batala. Kwadebe!",
+    "tourney_full": "Tournament juputara. Gbalịa ọzọ."
+  },
+  "shotlab": {
+    "practice_mode": "Practice Mode – Mee ka skills sikwuo ike.",
+    "start_drill": "Malite Drill",
+    "drill_locked": "E mechiri. Meghee maka advanced.",
+    "drill_completed": "Drill agwụla. Lelee stats.",
+    "drill_leaderboard": "ShotLab Leaderboard",
+    "paid_drill": "Pro Drill – Meghee advanced techniques."
+  },
+  "feed": {
+    "clips_feed": "Clips & Highlights",
+    "share_clip": "Kekọrịta na WhatsApp, IG, ma obu TikTok",
+    "no_clips": "Ọ dịghị clips. Tinye nke gi.",
+    "like_clip": "Hụ Clip a n'anya",
+    "report_clip": "Kọọrọ content ezighi ezi"
+  },
+  "notifications": {
+    "new_challenge": "New challenge site {name}. Ekwela ka ị gba oso!",
+    "challenge_accepted": "Challenge akwadoro. Game amalitela!",
+    "challenge_declined": "Challenge ajụrụ.",
+    "booking_reminder": "Table gi dị ready {time}. Egbula oge!",
+    "wallet_funded": "Wallet e loaded. Ị dị set.",
+    "result_update": "Match result: {result}. Eziokwu apụtara.",
+    "crew_invite": "Ị kpọrọ ka ị banye {crew}.",
+    "promo_alert": "Promo Alert: {promo_detail}",
+    "tourney_reminder": "Tournament gi na-amalite ngwa ngwa!"
+  },
+  "error": {
+    "network_down": "Network nwere nsogbu. Anyi na-anwa ọzọ.",
+    "retry": "Gbalịa ọzọ",
+    "unexpected": "Ihe na-adịghị mma mere. Gbalịa ọzọ.",
+    "form_error": "Zuru errors ma tinye ọzọ.",
+    "not_found": "Page adịghị. Nwalee ọzọ.",
+    "server_error": "Server nwere nsogbu. Anyi na-arụzi ya."
+  },
+  "cta": {
+    "join_now": "Banye Ugbu a, Eze",
+    "play_now": "Play Now – Echeghị oge",
+    "challenge_now": "Kpọrọ Onye",
+    "top_up": "Top Up – Jiri Standby",
+    "invite_crew": "Kpọrọ Squad gi",
+    "register_tourney": "Banye Tournament",
+    "start_drill": "Malite Training",
+    "share_clip": "Kesaa Win gi",
+    "shop_merch": "Zụta Limited Merch",
+    "see_leaderboard": "Lelee Rankings",
+    "cash_out": "Cash Out Now"
+  },
+  "marketing": {
+    "main_headline": "Rack Up. Gosi Out. Bu Eze.",
+    "sub_headline": "Skills karịrị okwu. Gosi ya na table.",
+    "download_cta": "Start na ONESHOT Web — ebe legends si amalite.",
+    "promo_banner": "Play izu a, nweta bonus rewards.",
+    "referral": "Kpọrọ crew gi, nweta ego ọnụ.",
+    "social_proof": "Karịrị {number} Kings & Queens na-egwu ugbu a.",
+    "testimonial_1": "\"ONESHOT gbanwere game m. Ana m enweta clean wins.\" – Tunde",
+    "testimonial_2": "\"Crew m na-achị street. Anyị na-emeri mgbe niile.\" – Ada",
+    "limited_offer": "Limited offer: Double XP maka ndi ọhụrụ. Banye ugbu a."
+  },
+  "gamification": {
+    "xp_gain": "+{xp} XP – Level gi na-arị elu.",
+    "level_up": "Level Up! Ị na-arị elu.",
+    "badge_earned": "Badge e mepere: {badge}",
+    "streak_on": "Streak dị ndụ — debe ya!",
+    "complete_quest": "Quest agwụla. Nweta reward.",
+    "daily_quest": "Wahala Taa: {quest}",
+    "season_pass": "Meghee Season Pass — More rewards dey!"
+  },
+  "safety": {
+    "report_user": "Kọọrọ player – mee ka game dị ọcha.",
+    "block_user": "Block Player a",
+    "safe_venue": "Venue Verified Safe",
+    "emergency": "Emergency? Kpọrọ staff nke venue ngwa ngwa."
+  },
+  "support": {
+    "help_headline": "Ị chọrọ enyemaka? Anyi nwere gi.",
+    "faq": "Lelee FAQ",
+    "contact_support": "Kpọrọ Support",
+    "report_issue": "Kọọrọ Nsogbu",
+    "chat_with_us": "Chat na Anyi",
+    "feedback": "Zipu Feedback – Anyi na-anụ."
+  },
+  "legal": {
+    "tos": "Ozugbo i jiri ONESHOT, ị kwenyere na Terms of Service.",
+    "privacy": "Data gi dị nchebe n'aka anyi.",
+    "age_gate": "Ị gaghị egwu maka stakes ma ọ bụrụ na ị dị n'ala 18."
+  },
+  "offline": {
+    "offline_mode": "Enweghị net? Gaa Practice mode.",
+    "reconnect": "Na-ejikọ ọzọ…"
+  },
+  "data_saver": {
+    "activate": "Data na-ada? Gaa Data Saver mode.",
+    "activated": "Data Saver agbanyere – play ga-adị ogologo."
+  }
+}

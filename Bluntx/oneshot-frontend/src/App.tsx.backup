@@ -1,0 +1,761 @@
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
+// import { AnimatePresence } from 'framer-motion';
+import { isDevelopmentMode } from './services/testAccount';
+import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { FeedbackProvider } from './contexts/FeedbackContext';
+import { ThemeProvider } from './contexts/ThemeContext';
+import { ResponsiveProvider } from './contexts/ResponsiveContext';
+import { ChatProvider } from './contexts/ChatContext';
+import { NotificationProvider } from './contexts/NotificationContext';
+import { AchievementProvider } from './contexts/AchievementContext';
+import { PrizeDistributionProvider } from './contexts/PrizeDistributionContext';
+import { RankingsProvider } from './contexts/RankingsContext';
+import { BreadcrumbProvider } from './contexts/BreadcrumbContext';
+
+// Components
+import LandingPage from './components/landing/LandingPage';
+import Login from './components/auth/Login';
+import Onboarding from './components/auth/Onboarding';
+import Signup from './components/auth/Signup';
+import TestAccounts from './components/auth/TestAccounts';
+import RoleBasedRoute from './components/auth/RoleBasedRoute';
+import Dashboard from './components/dashboard/Dashboard';
+import Challenges from './components/challenges/Challenges';
+import Bookings from './components/bookings/Bookings';
+import Tournaments from './components/tournaments/Tournaments';
+import Crews from './components/crews/Crews';
+import ShotLab from './components/shotlab/ShotLab';
+import Wallet from './components/wallet/Wallet';
+import Profile from './components/profile/Profile';
+import Feed from './components/feed/Feed';
+import EnhancedFeedSystem from './components/feed/EnhancedFeedSystem';
+import AdvancedCommentSystem from './components/feed/AdvancedCommentSystem';
+import PostReportingSystem from './components/feed/PostReportingSystem';
+import Leaderboard from './components/leaderboard/Leaderboard';
+import Support from './components/support/Support';
+import Shop from './components/shop/Shop';
+import QRBonusScanner from './components/qr/QRBonusScanner';
+import ChallengeTemplateManager from './components/challenges/ChallengeTemplateManager';
+import AchievementSystem from './components/gamification/AchievementSystem';
+import TierProgression from './components/gamification/TierProgression';
+import AdvancedTierSystem from './components/gamification/AdvancedTierSystem';
+import XPManagement from './components/gamification/XPManagement';
+import TournamentBracket from './components/tournaments/TournamentBracket';
+import LiveScoring from './components/tournaments/LiveScoring';
+import TournamentVoting from './components/tournaments/TournamentVoting';
+import AdvancedTournamentManager from './components/tournaments/AdvancedTournamentManager';
+import TournamentManagementDashboard from './components/tournaments/TournamentManagementDashboard';
+import LiveTournamentStreaming from './components/tournaments/LiveTournamentStreaming';
+import TournamentPerformanceAnalytics from './components/tournaments/TournamentPerformanceAnalytics';
+import IntelligentTournamentScheduling from './components/tournaments/IntelligentTournamentScheduling';
+import PrizeDistributionSystem from './components/tournaments/PrizeDistributionSystem';
+import VenueAnalyticsDashboard from './components/venues/VenueAnalyticsDashboard';
+import IntelligentBookingOptimization from './components/venues/IntelligentBookingOptimization';
+import VenueRevenueManagement from './components/venues/VenueRevenueManagement';
+import EquipmentMaintenanceSystem from './components/venues/EquipmentMaintenanceSystem';
+import VenueStaffManagement from './components/venues/VenueStaffManagement';
+import CustomerInsightsAnalytics from './components/venues/CustomerInsightsAnalytics';
+import FriendsManagement from './components/friends/FriendsManagement';
+import UserProfile from './components/friends/UserProfile';
+import FriendRequests from './components/friends/FriendRequests';
+import NearbyPlayers from './components/location/NearbyPlayers';
+import VenueDetails from './components/location/VenueDetails';
+import PlayerMatching from './components/location/PlayerMatching';
+import LocationNotifications from './components/location/LocationNotifications';
+import LocationPrivacyManager from './components/location/LocationPrivacyManager';
+import LocationHistory from './components/location/LocationHistory';
+import FriendlyDuels from './components/duels/FriendlyDuels';
+import DuelExecution from './components/duels/DuelExecution';
+import DuelResults from './components/duels/DuelResults';
+import AdminPanel from './components/admin/AdminPanel';
+import AdminDashboard from './components/admin/AdminDashboard';
+import CentralAdminPanel from './components/admin/CentralAdminPanel';
+import SystemHealthMonitor from './components/admin/SystemHealthMonitor';
+import ActivityLogs from './components/admin/ActivityLogs';
+import AdvancedChallengeManagement from './components/admin/AdvancedChallengeManagement';
+import VenueOwnerDashboard from './components/venue-owner/VenueOwnerDashboard';
+import VenueManagement from './components/venue-owner/VenueManagement';
+import PaymentGateway from './components/payment/PaymentGateway';
+import PaymentProcessor from './components/payment/PaymentProcessor';
+import RealTimeManager from './components/realtime/RealTimeManager';
+import EnhancedFraudDetectionDashboard from './components/admin/EnhancedFraudDetectionDashboard';
+import AgentDashboard from './components/agent/AgentDashboard';
+import AttendantConsole from './components/attendant/AttendantConsole';
+import LoadingSpinner from './components/common/LoadingSpinner';
+import ErrorBoundary from './components/common/ErrorBoundary';
+import BottomNavigation from './components/navigation/BottomNavigation';
+import Header from './components/navigation/Header';
+import DesktopSidebar from './components/navigation/DesktopSidebar';
+import TabletNavigation from './components/navigation/TabletNavigation';
+import Breadcrumb from './components/navigation/Breadcrumb';
+import ToastContainer from './components/notifications/ToastContainer';
+import FeatureShowcase from './components/demo/FeatureShowcase';
+import ResponsiveTest from './components/test/ResponsiveTest';
+import ComponentTest from './components/test/ComponentTest';
+import SampleDataToggle from './components/common/SampleDataToggle';
+import PremiumUIShowcase from './components/demo/PremiumUIShowcase';
+import { PageTransition } from './components/ui';
+
+// Create a client
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: 1,
+      refetchOnWindowFocus: false,
+    },
+  },
+});
+
+// Protected Route Component
+const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { isAuthenticated, isLoading } = useAuth();
+
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return <>{children}</>;
+};
+
+// Main Layout Component
+const MainLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  return (
+    <div className="min-h-screen flex">
+      {/* Desktop Sidebar - Hidden on mobile/tablet */}
+      <div className="hidden xl:flex xl:flex-shrink-0">
+        <DesktopSidebar />
+      </div>
+      
+      {/* Tablet Navigation - Hidden on mobile/desktop */}
+      <div className="hidden md:flex xl:hidden md:flex-shrink-0">
+        <TabletNavigation />
+      </div>
+      
+      {/* Main Content Area */}
+      <div className="flex-1 flex flex-col min-w-0">
+        {/* Header - Hidden on desktop since sidebar has logo */}
+        <div className="xl:hidden">
+          <Header />
+        </div>
+        
+        {/* Breadcrumb Navigation */}
+        <Breadcrumb />
+        
+        {/* Main Content */}
+        <main className="flex-1 pb-20 xl:pb-0 md:ml-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <PageTransition>
+              {children}
+            </PageTransition>
+          </div>
+        </main>
+        
+        {/* Bottom Navigation - Hidden on tablet/desktop */}
+        <div className="md:hidden">
+          <BottomNavigation />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const AppRoutes: React.FC = () => {
+  const { isAuthenticated } = useAuth();
+  
+  return (
+    <Router>
+      <Routes>
+        {/* Public Routes */}
+        <Route path="/" element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <LandingPage />} />
+        <Route path="/auth/login" element={<Login />} />
+        <Route path="/auth/signup" element={<Signup />} />
+        <Route path="/onboarding" element={<Onboarding />} />
+        <Route path="/test-accounts" element={<TestAccounts />} />
+        <Route path="/showcase" element={<FeatureShowcase />} />
+        <Route path="/premium-ui" element={<PremiumUIShowcase />} />
+        <Route path="/responsive-test" element={<ResponsiveTest />} />
+        <Route path="/component-test" element={<ComponentTest />} />
+        
+        {/* Legacy routes for backward compatibility */}
+        <Route path="/login" element={<Navigate to="/auth/login" replace />} />
+        <Route path="/signup" element={<Navigate to="/auth/signup" replace />} />
+        
+        {/* Protected Routes with Bottom Navigation */}
+        <Route path="/dashboard" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <Dashboard />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/challenges" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <Challenges />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/bookings" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <Bookings />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/tournaments" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <Tournaments />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/tournaments/advanced" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <AdvancedTournamentManager />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/tournaments/manage" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <TournamentManagementDashboard />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/tournaments/streaming" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <LiveTournamentStreaming />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/tournaments/analytics" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <TournamentPerformanceAnalytics />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/tournaments/scheduling" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <IntelligentTournamentScheduling />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/tournaments/prizes" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <PrizeDistributionSystem />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/venues/analytics" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <VenueAnalyticsDashboard />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/venues/optimization" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <IntelligentBookingOptimization />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/venues/revenue" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <VenueRevenueManagement />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/venues/equipment" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <EquipmentMaintenanceSystem />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/venues/staff" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <VenueStaffManagement />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/venues/customers" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <CustomerInsightsAnalytics />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/crews" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <Crews />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/shotlab" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <ShotLab />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/wallet" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <Wallet />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/profile" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <Profile />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/feed" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <Feed />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/enhanced-feed" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <EnhancedFeedSystem />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/feed/comments/:postId" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <AdvancedCommentSystem postId={window.location.pathname.split('/').pop() || ''} />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/feed/reports" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <PostReportingSystem />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/leaderboard" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <Leaderboard />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/support" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <Support />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/shop" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <Shop />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/qr-scanner" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <QRBonusScanner />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/challenge-templates" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <ChallengeTemplateManager />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/achievements" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <AchievementSystem />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/tier-progression" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <TierProgression />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/tier-system" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <AdvancedTierSystem />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/xp-management" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <XPManagement />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/tournaments" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <TournamentBracket tournamentId="current" />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/tournaments/:tournamentId/bracket" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <TournamentBracket tournamentId="current" />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/tournaments/:tournamentId/live" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <LiveScoring tournamentId="current" />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/tournaments/:tournamentId/voting" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <TournamentVoting tournamentId="current" />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/nearby" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <NearbyPlayers />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/venues/:venueId" element={
+          <ProtectedRoute>
+            <VenueDetails venueId="current" />
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/player-matching" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <PlayerMatching />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/location-notifications" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <LocationNotifications />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/location-privacy" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <LocationPrivacyManager />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/location-history" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <LocationHistory />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/duels" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <FriendlyDuels />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/duels/:duelId/play" element={
+          <ProtectedRoute>
+            <DuelExecution duelId="current" onComplete={() => {}} onCancel={() => {}} />
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/duels/:duelId/results" element={
+          <ProtectedRoute>
+            <DuelResults duelResult={{} as any} onClose={() => {}} onPlayAgain={() => {}} />
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/friends" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <FriendsManagement />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/friends/requests" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <FriendRequests />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/users/:userId/profile" element={
+          <ProtectedRoute>
+            <UserProfile userId="current" />
+          </ProtectedRoute>
+        } />
+        
+        {/* Central Admin Route (No Bottom Navigation) */}
+        <Route path="/admin" element={
+          <RoleBasedRoute allowedRoles={['admin']}>
+            <div className="min-h-screen flex flex-col">
+              <Breadcrumb />
+              <CentralAdminPanel />
+            </div>
+          </RoleBasedRoute>
+        } />
+        
+        {/* Legacy Admin Routes (for backward compatibility) */}
+        <Route path="/admin-legacy" element={
+          <RoleBasedRoute allowedRoles={['admin']}>
+            <div className="min-h-screen flex flex-col">
+              <Breadcrumb />
+              <AdminPanel />
+            </div>
+          </RoleBasedRoute>
+        } />
+        
+        <Route path="/admin-dashboard" element={
+          <RoleBasedRoute allowedRoles={['admin']}>
+            <div className="min-h-screen flex flex-col">
+              <Breadcrumb />
+              <AdminDashboard />
+            </div>
+          </RoleBasedRoute>
+        } />
+        
+        <Route path="/admin/fraud-detection" element={
+          <RoleBasedRoute allowedRoles={['admin']}>
+            <div className="min-h-screen flex flex-col">
+              <Breadcrumb />
+              <EnhancedFraudDetectionDashboard />
+            </div>
+          </RoleBasedRoute>
+        } />
+        
+        <Route path="/admin/system-health" element={
+          <RoleBasedRoute allowedRoles={['admin']}>
+            <div className="min-h-screen flex flex-col">
+              <Breadcrumb />
+              <SystemHealthMonitor />
+            </div>
+          </RoleBasedRoute>
+        } />
+        
+        <Route path="/admin/activity-logs" element={
+          <RoleBasedRoute allowedRoles={['admin']}>
+            <div className="min-h-screen flex flex-col">
+              <Breadcrumb />
+              <ActivityLogs />
+            </div>
+          </RoleBasedRoute>
+        } />
+        
+        <Route path="/admin/challenge-management" element={
+          <RoleBasedRoute allowedRoles={['admin']}>
+            <div className="min-h-screen flex flex-col">
+              <Breadcrumb />
+              <AdvancedChallengeManagement />
+            </div>
+          </RoleBasedRoute>
+        } />
+        
+        {/* Agent Routes (No Bottom Navigation) */}
+        <Route path="/agent" element={
+          <RoleBasedRoute allowedRoles={['agent', 'admin']}>
+            <div className="min-h-screen flex flex-col">
+              <Breadcrumb />
+              <AgentDashboard />
+            </div>
+          </RoleBasedRoute>
+        } />
+        
+        {/* Attendant Routes (No Bottom Navigation) */}
+        <Route path="/attendant" element={
+          <RoleBasedRoute allowedRoles={['attendant', 'admin']}>
+            <div className="min-h-screen flex flex-col">
+              <Breadcrumb />
+              <AttendantConsole />
+            </div>
+          </RoleBasedRoute>
+        } />
+        
+        {/* Venue Owner Routes (No Bottom Navigation) */}
+        <Route path="/venue-owner" element={
+          <RoleBasedRoute allowedRoles={['venue_owner', 'admin']}>
+            <div className="min-h-screen flex flex-col">
+              <Breadcrumb />
+              <VenueOwnerDashboard />
+            </div>
+          </RoleBasedRoute>
+        } />
+        
+        <Route path="/venue-owner/management" element={
+          <RoleBasedRoute allowedRoles={['venue_owner', 'admin']}>
+            <div className="min-h-screen flex flex-col">
+              <Breadcrumb />
+              <VenueManagement />
+            </div>
+          </RoleBasedRoute>
+        } />
+        
+        {/* Payment Routes */}
+        <Route path="/admin/payment-gateway" element={
+          <RoleBasedRoute allowedRoles={['admin']}>
+            <div className="min-h-screen flex flex-col">
+              <Breadcrumb />
+              <PaymentGateway />
+            </div>
+          </RoleBasedRoute>
+        } />
+        
+        <Route path="/payment/process" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <PaymentProcessor 
+                amount={0}
+                description=""
+                onSuccess={() => {}}
+                onError={() => {}}
+                onCancel={() => {}}
+              />
+            </MainLayout>
+          </ProtectedRoute>
+        } />
+        
+        {/* Real-time Features Route */}
+        <Route path="/admin/realtime" element={
+          <RoleBasedRoute allowedRoles={['admin']}>
+            <div className="min-h-screen flex flex-col">
+              <Breadcrumb />
+              <RealTimeManager />
+            </div>
+          </RoleBasedRoute>
+        } />
+        
+        {/* Default redirect for authenticated users */}
+        <Route path="*" element={<Navigate to="/dashboard" replace />} />
+      </Routes>
+    </Router>
+  );
+};
+
+const App: React.FC = () => {
+  return (
+    <ErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        <ResponsiveProvider>
+          <ThemeProvider>
+            <AuthProvider>
+              <BreadcrumbProvider>
+                <NotificationProvider>
+                  <AchievementProvider>
+                    <PrizeDistributionProvider>
+                      <RankingsProvider>
+                        <ChatProvider>
+                          <FeedbackProvider>
+                            <div className="min-h-screen bg-oneshot-bg text-oneshot-text font-body">
+                              {/* Development Mode Indicator */}
+                              {isDevelopmentMode() && (
+                                <div className="fixed top-0 left-0 right-0 bg-oneshot-accent text-oneshot-bg text-center py-1 text-xs font-bold z-50">
+                                  🧪 DEVELOPMENT MODE - Test accounts available
+                                </div>
+                              )}
+                              <AppRoutes />
+                              <ToastContainer position="top-right" />
+                              <SampleDataToggle />
+                            </div>
+                          </FeedbackProvider>
+                        </ChatProvider>
+                      </RankingsProvider>
+                    </PrizeDistributionProvider>
+                  </AchievementProvider>
+                </NotificationProvider>
+              </BreadcrumbProvider>
+            </AuthProvider>
+          </ThemeProvider>
+        </ResponsiveProvider>
+        <ReactQueryDevtools initialIsOpen={false} />
+      </QueryClientProvider>
+    </ErrorBoundary>
+  );
+};
+
+export default App;

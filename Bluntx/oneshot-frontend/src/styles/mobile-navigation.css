@@ -1,0 +1,271 @@
+/* Mobile Navigation Styles */
+
+/* Safe area support for devices with notches and home indicators */
+@supports (padding: max(0px)) {
+  .mobile-nav-container {
+    padding-bottom: max(env(safe-area-inset-bottom), 16px);
+  }
+  
+  .mobile-nav-item {
+    padding-bottom: max(env(safe-area-inset-bottom), 8px);
+  }
+}
+
+/* Fallback for devices without safe area support */
+@supports not (padding: max(0px)) {
+  .mobile-nav-container {
+    padding-bottom: 16px;
+  }
+  
+  .mobile-nav-item {
+    padding-bottom: 8px;
+  }
+}
+
+/* Enhanced touch targets for mobile */
+.mobile-nav-button {
+  min-height: 44px;
+  min-width: 44px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Improved focus states for accessibility */
+.mobile-nav-button:focus-visible {
+  outline: 2px solid var(--oneshot-primary);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* Smooth transitions for all interactive elements */
+.mobile-nav-button,
+.mobile-nav-icon,
+.mobile-nav-label {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Active state animations */
+.mobile-nav-active {
+  transform: translateY(-2px);
+}
+
+.mobile-nav-active .mobile-nav-icon {
+  transform: scale(1.1);
+}
+
+/* Badge positioning and styling */
+.mobile-nav-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: var(--oneshot-danger);
+  color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Glass morphism effect for navigation bar */
+.mobile-nav-glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Dark mode adjustments */
+@media (prefers-color-scheme: dark) {
+  .mobile-nav-glass {
+    background: rgba(0, 0, 0, 0.3);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav-button,
+  .mobile-nav-icon,
+  .mobile-nav-label,
+  .mobile-nav-badge {
+    transition: none;
+  }
+  
+  .mobile-nav-active {
+    transform: none;
+  }
+  
+  .mobile-nav-active .mobile-nav-icon {
+    transform: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .mobile-nav-glass {
+    background: var(--oneshot-bg);
+    border-top: 2px solid var(--oneshot-primary);
+  }
+  
+  .mobile-nav-button {
+    border: 1px solid transparent;
+  }
+  
+  .mobile-nav-button:hover,
+  .mobile-nav-button:focus {
+    border-color: var(--oneshot-primary);
+  }
+}
+
+/* Landscape orientation adjustments */
+@media (orientation: landscape) and (max-height: 500px) {
+  .mobile-nav-container {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  
+  .mobile-nav-label {
+    display: none;
+  }
+  
+  .mobile-nav-icon {
+    margin-bottom: 0;
+  }
+}
+
+/* Very small screens (iPhone SE, etc.) */
+@media (max-width: 375px) {
+  .mobile-nav-container {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  
+  .mobile-nav-button {
+    padding: 4px 8px;
+  }
+  
+  .mobile-nav-badge {
+    min-width: 16px;
+    height: 16px;
+    font-size: 9px;
+  }
+}
+
+/* Large screens (tablets in portrait) */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .mobile-nav-container {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+/* Hover effects for devices that support hover */
+@media (hover: hover) and (pointer: fine) {
+  .mobile-nav-button:hover {
+    transform: translateY(-1px);
+  }
+  
+  .mobile-nav-button:hover .mobile-nav-icon {
+    transform: scale(1.05);
+  }
+}
+
+/* Touch device optimizations */
+@media (pointer: coarse) {
+  .mobile-nav-button {
+    min-height: 48px;
+    min-width: 48px;
+  }
+  
+  .mobile-nav-button:active {
+    transform: scale(0.95);
+  }
+}
+
+/* iOS specific adjustments */
+@supports (-webkit-touch-callout: none) {
+  .mobile-nav-container {
+    -webkit-backdrop-filter: blur(20px);
+  }
+  
+  .mobile-nav-button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Android specific adjustments */
+@media screen and (-webkit-min-device-pixel-ratio: 0) {
+  .mobile-nav-glass {
+    background: rgba(255, 255, 255, 0.15);
+  }
+}
+
+/* Performance optimizations */
+.mobile-nav-container {
+  will-change: transform;
+  contain: layout style paint;
+}
+
+.mobile-nav-button {
+  will-change: transform;
+}
+
+/* Loading state */
+.mobile-nav-loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.mobile-nav-loading .mobile-nav-icon {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Error state */
+.mobile-nav-error {
+  color: var(--oneshot-danger);
+}
+
+.mobile-nav-error .mobile-nav-icon {
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-2px);
+  }
+  75% {
+    transform: translateX(2px);
+  }
+}
+
+/* Success state */
+.mobile-nav-success .mobile-nav-icon {
+  animation: bounce 0.6s ease-in-out;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}

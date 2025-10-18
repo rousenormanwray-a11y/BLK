@@ -1,0 +1,13 @@
+#!/usr/bin/env php
+<?php
+declare(strict_types=1);
+
+// Wrap bootstrap call to handle Redis connection errors
+try {
+    $app = require_once __DIR__.'/bootstrap/app.php';
+} catch (RedisException $e) {
+    fwrite(STDERR, "Redis connection error: " . $e->getMessage());
+    exit(1);
+}
+
+// ...existing code...

@@ -1,0 +1,259 @@
+{
+  "global": {
+    "app_name": "ONESHOT",
+    "brand_slogan": "One Shot. One King.",
+    "welcome": "Welcome, King. Your table awaits.",
+    "lets_go": "Let's Go!",
+    "cancel": "Not Now",
+    "close": "Close",
+    "continue": "Keep It Moving",
+    "save": "Save Changes",
+    "back": "Back"
+  },
+  "search": {
+    "placeholder": "Search players, venues, tournaments...",
+    "no_results": "No results found",
+    "no_results_desc": "Try adjusting your search terms or filters",
+    "suggestions": "Suggestions",
+    "popular_searches": "Popular searches",
+    "recent_searches": "Recent searches",
+    "results_count": "{count} results for \"{query}\"",
+    "view_all_results": "View all {count} results",
+    "loading": "Loading...",
+    "loading_suggestions": "Loading suggestions...",
+    "filters": "Filters",
+    "clear_filters": "Clear Filters",
+    "apply_filters": "Apply Filters",
+    "location": "Location",
+    "date_range": "Date Range",
+    "price_range": "Price Range",
+    "status": "Status",
+    "all_status": "All Status",
+    "active": "Active",
+    "pending": "Pending",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "categories": {
+      "players": "Players",
+      "venues": "Venues",
+      "tournaments": "Tournaments",
+      "challenges": "Challenges",
+      "crews": "Crews"
+    }
+  },
+  "auth": {
+    "onboarding_headline": "The game's watching. Time to show out.",
+    "onboarding_sub": "No benchwarmers here — only players. What's your name?",
+    "otp_prompt": "Enter the code we sent you. Quick quick.",
+    "otp_error": "Oops, wrong code. Try again.",
+    "nickname_prompt": "Pick a name that stands out. Make it legendary.",
+    "avatar_prompt": "Choose your avatar. Let the streets know you've arrived.",
+    "calibration_intro": "Warm up time: pot 10 balls. Let's see your skills.",
+    "calibration_done": "Calibration complete. You're good to go.",
+    "login_cta": "Enter the Arena",
+    "signup_cta": "Sign Up & Claim Your Rank",
+    "phone_required": "Enter your phone number",
+    "phone_invalid": "Enter a valid Nigerian phone number",
+    "otp_required": "Enter the verification code",
+    "otp_invalid": "Enter a valid 6-digit code",
+    "otp_send_failed": "Failed to send OTP",
+    "otp_send_error": "Failed to send OTP. Please try again.",
+    "verification_failed": "Verification failed. Please try again.",
+    "sending": "Sending...",
+    "send_code": "Send Code",
+    "verifying": "Verifying..."
+  },
+  "home": {
+    "dashboard_greet": "What's good, {nickname}? Looks like today's your day!",
+    "wallet_balance": "Rack Balance",
+    "wallet_topup": "Top Up Wallet",
+    "wallet_withdraw": "Cash Out",
+    "quick_play": "Quick Match",
+    "join_crew": "Join a Crew",
+    "view_leaderboard": "See the Kings",
+    "book_table": "Claim Your Table",
+    "challenge_someone": "Call Out a Rival",
+    "feed_title": "Hype Feed",
+    "feed_empty": "No moves yet? Time to make some noise."
+  },
+  "booking": {
+    "calendar_title": "Pick your slot — don't miss out.",
+    "slot_booked": "Table locked in. See you at {time}.",
+    "booking_confirm": "Confirm Booking",
+    "booking_success": "Confirmed! Your table's waiting.",
+    "booking_fail": "Booking failed. Try again.",
+    "waitlist_join": "All tables full? Join the waitlist — we'll hit you up.",
+    "upsell_pro_cue": "Upgrade to Pro Cue for just ₦{amount}",
+    "upsell_night_owl": "Night Owl Special – 15% off after 10PM",
+    "qr_ticket": "Show this QR at the door. Your table's waiting."
+  },
+  "wallet": {
+    "fund_wallet": "Top up via Paystack, Flutterwave, or Monnify.",
+    "choose_amount": "How much are you adding?",
+    "withdraw_cash": "Cash Out Winnings",
+    "transfer_user": "Send Money to a Player",
+    "transaction_history": "View Your Transactions",
+    "payment_success": "Wallet funded. You're good to go!",
+    "payment_failed": "Payment failed. Try again.",
+    "no_data": "No data? No worries. Try USSD or SMS.",
+    "rate_limit": "Slow down, take a moment — wait your turn.",
+    "escrow_notice": "Funds locked for challenge. Winner takes all."
+  },
+  "challenge": {
+    "challenge_title": "Throw Down a Challenge",
+    "pick_opponent": "Who's your target?",
+    "stake_prompt": "What's the stake?",
+    "insurance_toggle": "Add Insurance (just in case)",
+    "challenge_sent": "Challenge sent. Waiting for a response.",
+    "challenge_received": "{name} just challenged you. Step up or step aside?",
+    "accept": "Accept & Play",
+    "decline": "Decline",
+    "counter": "Counter Offer",
+    "pending": "Waiting for opponent…",
+    "in_play": "Game on!",
+    "completed": "Match over. Winner takes it all.",
+    "disputed": "Dispute filed. Admin reviewing.",
+    "expired": "Challenge expired. Better luck next time.",
+    "result_win": "Victory! Collect your earnings.",
+    "result_lose": "Lost this one. Come back stronger.",
+    "challenge_history": "See Past Challenges"
+  },
+  "crew": {
+    "crew_home": "Your Crew",
+    "join_crew": "Join a Crew",
+    "create_crew": "Create Your Own Crew",
+    "crew_war": "Start a Crew War",
+    "crew_leaderboard": "Top Crews",
+    "invite_friends": "Invite Players",
+    "crew_feed": "Crew Banter",
+    "crew_chat": "Crew Chat",
+    "crew_perks": "Unlock Crew Perks",
+    "crew_challenge": "Challenge Another Crew"
+  },
+  "tournament": {
+    "tournament_list": "All Tournaments",
+    "register": "Register Now",
+    "bracket_view": "View Bracket",
+    "live_updates": "Live Scores",
+    "winner_announcement": "Big Winner: {name} — Respect!",
+    "tourney_leaderboard": "Tournament Rankings",
+    "tourney_joined": "You're in. Ready up!",
+    "tourney_full": "Tournament full. Try the next one."
+  },
+  "shotlab": {
+    "practice_mode": "Practice Mode – Sharpen your skills.",
+    "start_drill": "Start Drill",
+    "drill_locked": "Locked. Unlock for advanced techniques.",
+    "drill_completed": "Drill complete. Check your stats.",
+    "drill_leaderboard": "ShotLab Leaderboard",
+    "paid_drill": "Pro Drill – Unlock advanced techniques."
+  },
+  "feed": {
+    "clips_feed": "Clips & Highlights",
+    "share_clip": "Share to WhatsApp, IG, or TikTok",
+    "no_clips": "No clips yet. Time to create yours.",
+    "like_clip": "Like this clip",
+    "report_clip": "Report inappropriate content"
+  },
+  "notifications": {
+    "new_challenge": "New challenge from {name}. No backing down!",
+    "challenge_accepted": "Challenge accepted. The game's on!",
+    "challenge_declined": "Challenge declined.",
+    "booking_reminder": "Your table is ready at {time}. Don't be late!",
+    "wallet_funded": "Wallet funded. You're all set.",
+    "result_update": "Match result: {result}. The truth is out.",
+    "crew_invite": "You've been invited to join {crew}.",
+    "promo_alert": "Promo Alert: {promo_detail}",
+    "tourney_reminder": "Your tournament starts soon!"
+  },
+  "error": {
+    "network_down": "Network issues. We're trying again.",
+    "retry": "Try Again",
+    "unexpected": "Something went wrong. Please try again.",
+    "form_error": "Fix the errors and submit again.",
+    "not_found": "Page not found. Try again later.",
+    "server_error": "Server error. We're working on it."
+  },
+  "cta": {
+    "join_now": "Join Now, King",
+    "play_now": "Play Now – No Waiting",
+    "challenge_now": "Challenge Someone",
+    "top_up": "Top Up – Stay Ready",
+    "invite_crew": "Invite Your Squad",
+    "register_tourney": "Enter Tournament",
+    "start_drill": "Start Training",
+    "share_clip": "Share Your Win",
+    "shop_merch": "Shop Limited Merch",
+    "see_leaderboard": "Check the Rankings",
+    "cash_out": "Cash Out Now"
+  },
+  "marketing": {
+    "main_headline": "Rack Up. Show Out. Be King.",
+    "sub_headline": "Skills over talk. Prove it on the table.",
+    "download_cta": "Start on ONESHOT Web — Where Legends Begin.",
+    "promo_banner": "Play this week, win bonus rewards.",
+    "referral": "Bring your crew, earn together.",
+    "social_proof": "Over {number} Kings and Queens are playing right now.",
+    "testimonial_1": ""ONESHOT changed my game. I'm winning clean." – Tunde",
+    "testimonial_2": ""My crew runs the streets. We win every match." – Ada",
+    "limited_offer": "Limited offer: Double XP for new players. Join now."
+  },
+  "gamification": {
+    "xp_gain": "+{xp} XP – Your level's rising.",
+    "level_up": "Level Up! You're climbing the ranks.",
+    "badge_earned": "Badge unlocked: {badge}",
+    "streak_on": "Streak alive — keep it going!",
+    "complete_quest": "Quest completed. Claim your reward.",
+    "daily_quest": "Today's Challenge: {quest}",
+    "season_pass": "Unlock the Season Pass — More rewards inside!"
+  },
+  "safety": {
+    "report_user": "Report player – help keep the game clean.",
+    "block_user": "Block this player",
+    "safe_venue": "Verified Safe Venue",
+    "emergency": "Emergency? Alert venue staff immediately."
+  },
+  "support": {
+    "help_headline": "Need help? We've got your back.",
+    "faq": "View FAQ",
+    "contact_support": "Contact Support",
+    "report_issue": "Report an Issue",
+    "chat_with_us": "Chat with Us",
+    "feedback": "Send Feedback – We're listening."
+  },
+  "legal": {
+    "tos": "By using ONESHOT, you agree to our Terms of Service.",
+    "privacy": "Your data is secure with us.",
+    "age_gate": "You must be 18+ to play for stakes."
+  },
+  "offline": {
+    "offline_mode": "No network? Switch to practice mode.",
+    "reconnect": "Reconnecting…"
+  },
+  "data_saver": {
+    "activate": "Low on data? Switch to Data Saver mode.",
+    "activated": "Data Saver activated – play longer."
+  },
+  "navigation": {
+    "home": "Home",
+    "challenges": "Challenges",
+    "tournaments": "Tournaments",
+    "crews": "Crews",
+    "profile": "Profile",
+    "wallet": "Wallet",
+    "venues": "Venues",
+    "chat": "Chat",
+    "notifications": "Notifications",
+    "settings": "Settings",
+    "more": "More",
+    "console": "Console"
+  },
+  "dashboard": {
+    "celebration_win": "You don win! Congrats, my guy!",
+    "celebration_achievement": "New achievement unlocked! You too much!",
+    "celebration_levelup": "Level up! You dey improve well well!",
+    "admin_panel": "Admin Panel",
+    "attendant_console": "Attendant Console",
+    "agent_dashboard": "Agent Dashboard"
+  }
+}

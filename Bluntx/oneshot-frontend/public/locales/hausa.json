@@ -1,0 +1,228 @@
+{
+  "global": {
+    "app_name": "ONESHOT",
+    "brand_slogan": "Shot ɗaya. Odogwu ɗaya.",
+    "welcome": "Babban Odogwu, tebur ɗinka na jiran ka.",
+    "lets_go": "Mu tafi!",
+    "cancel": "Soke",
+    "close": "Rufe",
+    "continue": "Ci gaba",
+    "save": "Ajiye",
+    "back": "Komawa"
+  },
+  "auth": {
+    "onboarding_headline": "Wasan na kallo. Nuna ƙwarewarka Odogwu.",
+    "onboarding_sub": "Babu marasa ƙarfi a nan — 'yan wasa kawai. Menene sunanka?",
+    "otp_prompt": "Shigar da lambar da muka tura. Yi sauri.",
+    "otp_error": "Lambar bata dace ba. Gwada kuma.",
+    "nickname_prompt": "Zaɓi suna mai ƙarfi. Ka zama Odogwu.",
+    "avatar_prompt": "Zaɓi avatar ɗinka. Bari kowa ya san ka iso.",
+    "calibration_intro": "Zafafa: bugawa 10 shots. Mu ga ƙwarewarka.",
+    "calibration_done": "An gama calibration. Ka shirya.",
+    "login_cta": "Shiga Arena",
+    "signup_cta": "Yi Rijista & Riƙe Matsayinka",
+    "phone_required": "Shigar da lambar wayarka",
+    "phone_invalid": "Shigar da lambar wayar Najeriya mai kyau",
+    "otp_required": "Shigar da lambar tabbatarwa",
+    "otp_invalid": "Shigar da lambar 6-digit mai kyau",
+    "otp_send_failed": "Ba a aika OTP ba",
+    "otp_send_error": "Ba a aika OTP ba. Gwada kuma.",
+    "verification_failed": "Tabbatarwa ta kasa. Gwada kuma.",
+    "sending": "Ana aikawa...",
+    "send_code": "Aika Lamba",
+    "verifying": "Ana tabbatarwa..."
+  },
+  "navigation": {
+    "home": "Home",
+    "challenges": "Challenges",
+    "tournaments": "Tournaments",
+    "crews": "Crews",
+    "profile": "Profile",
+    "wallet": "Wallet",
+    "venues": "Venues",
+    "chat": "Chat",
+    "notifications": "Notifications",
+    "settings": "Settings",
+    "more": "More",
+    "console": "Console"
+  },
+  "dashboard": {
+    "celebration_win": "Ka ci! Taya murna, yaro!",
+    "celebration_achievement": "Sabon nasara an buɗe! Ka yi kyau!",
+    "celebration_levelup": "Level up! Ka na ci gaba!",
+    "admin_panel": "Admin Panel",
+    "attendant_console": "Attendant Console",
+    "agent_dashboard": "Agent Dashboard"
+  },
+  "home": {
+    "dashboard_greet": "Sannu {nickname}? Yau rana ce ɗinka!",
+    "wallet_balance": "Adadin Kudi",
+    "wallet_topup": "Ƙara Kudi",
+    "wallet_withdraw": "Cire Kudi",
+    "quick_play": "Wasa Nan Da Nan",
+    "join_crew": "Shiga Ƙungiya",
+    "view_leaderboard": "Duba Masu Sama",
+    "book_table": "Yi Rijista Tebur",
+    "challenge_someone": "Kalubalanci Wani",
+    "feed_title": "Labaran Hype",
+    "feed_empty": "Babu motsi? Yi nishaɗi ka bari a gani."
+  },
+  "booking": {
+    "calendar_title": "Zaɓi lokaci — kada ka yi jinkiri.",
+    "slot_booked": "Tebur ya tabbata. Zamu haɗu {time}.",
+    "booking_confirm": "Tabbatar da Rijista",
+    "booking_success": "An tabbata! Tebur ɗinka na jiran ka.",
+    "booking_fail": "Rijista ta kasa. Gwada kuma.",
+    "waitlist_join": "Tebur sun cika? Shiga jerin jiran — zamu kira ka.",
+    "upsell_pro_cue": "Haɓaka zuwa Pro Cue ₦{amount}",
+    "upsell_night_owl": "Special Night Owl – 15% ragi bayan 10PM",
+    "qr_ticket": "Nuna QR a ƙofar. Tebur ɗinka na jiran ka."
+  },
+  "wallet": {
+    "fund_wallet": "Saka kudi ta Paystack, Flutterwave, ko Monnify.",
+    "choose_amount": "Nawa kake so ka saka?",
+    "withdraw_cash": "Cire Nasararka",
+    "transfer_user": "Tura Kudi ga Wani",
+    "transaction_history": "Duba Tarihin Kudi",
+    "payment_success": "Wallet ya cika. Ka shirya!",
+    "payment_failed": "Biya ya kasa. Gwada kuma.",
+    "no_data": "Babu data? Yi amfani da USSD ko SMS.",
+    "rate_limit": "Jira kaɗan — lokaci naka na zuwa.",
+    "escrow_notice": "An rufe kudi don challenge. Mai nasara zai ɗauka."
+  },
+  "challenge": {
+    "challenge_title": "Ƙirƙiri Challenge",
+    "pick_opponent": "Wa zaka kalubalanci?",
+    "stake_prompt": "Nawa stake?",
+    "insurance_toggle": "Sanya Insurance (idan abubuwa sun baci)",
+    "challenge_sent": "An aika challenge. Muna jiran amsa.",
+    "challenge_received": "{name} ya kalubalanci ka. Ka shiga ko ka janye?",
+    "accept": "Karɓa & Wasa",
+    "decline": "Ƙi",
+    "counter": "Sauya Offer",
+    "pending": "Ana jiran abokin hamayya…",
+    "in_play": "Wasan ya fara!",
+    "completed": "Match ya ƙare. Mai nasara zai ɗauka.",
+    "disputed": "Matsala ta tashi. Admin suna dubawa.",
+    "expired": "Challenge ya ƙare. Gwada wani.",
+    "result_win": "Ka ci! Karɓi nasararka.",
+    "result_lose": "Ka sha kashi. Ka dawo da ƙarfi.",
+    "challenge_history": "Duba Challenges da suka wuce"
+  },
+  "crew": {
+    "crew_home": "Ƙungiyarka",
+    "join_crew": "Shiga Ƙungiya",
+    "create_crew": "Ƙirƙiri Ƙungiyarka",
+    "crew_war": "Fara Yaƙin Ƙungiya",
+    "crew_leaderboard": "Ƙungiyoyi Masu Sama",
+    "invite_friends": "Kira Abokai",
+    "crew_feed": "Banter Ƙungiya",
+    "crew_chat": "Chat Ƙungiya",
+    "crew_perks": "Buɗe Fa'idodin Ƙungiya",
+    "crew_challenge": "Kalubalanci Ƙungiya"
+  },
+  "tournament": {
+    "tournament_list": "Dukkan Gasar",
+    "register": "Yi Rijista Yanzu",
+    "bracket_view": "Duba Bracket",
+    "live_updates": "Sakonnin Kai Tsaye",
+    "winner_announcement": "Odogwu Mai Nasara: {name} — Mad Respect!",
+    "tourney_leaderboard": "Ranking Gasar",
+    "tourney_joined": "Ka shiga. Ka shirya!",
+    "tourney_full": "Gasar ta cika. Gwada wani."
+  },
+  "shotlab": {
+    "practice_mode": "Yanayin Practice — ƙara ƙwarewarka.",
+    "start_drill": "Fara Drill",
+    "drill_locked": "An rufe. Buɗe don matakai masu wuya.",
+    "drill_completed": "Drill ya ƙare. Duba sakamakon ka.",
+    "drill_leaderboard": "Jagorar ShotLab",
+    "paid_drill": "Pro Drill — Buɗe dabaru masu wuya."
+  },
+  "feed": {
+    "clips_feed": "Clips & Highlights",
+    "share_clip": "Raba a WhatsApp, IG, ko TikTok",
+    "no_clips": "Babu clips. Yi naka.",
+    "like_clip": "Like wannan Clip",
+    "report_clip": "Report abubuwa marasa kyau"
+  },
+  "notifications": {
+    "new_challenge": "Sabon challenge daga {name}. Kada ka gudu!",
+    "challenge_accepted": "Challenge an karɓa. Wasan ya fara!",
+    "challenge_declined": "Challenge an ƙi.",
+    "booking_reminder": "Tebur ɗinka yana shirye {time}. Kada ka makara!",
+    "wallet_funded": "Wallet ya cika. Ka shirya.",
+    "result_update": "Sakamakon wasan: {result}. Gaskiya ta fito.",
+    "crew_invite": "An gayyace ka shiga {crew}.",
+    "promo_alert": "Promo Alert: {promo_detail}",
+    "tourney_reminder": "Gasar ka na fara nan da nan!"
+  },
+  "error": {
+    "network_down": "Network yana da matsala. Muna gwadawa kuma.",
+    "retry": "Gwada kuma",
+    "unexpected": "Wani abu mara kyau ya faru. Gwada kuma.",
+    "form_error": "Gyara kurakurai ka sake shigar.",
+    "not_found": "Page ba ya nan. Gwada kuma.",
+    "server_error": "Server yana da matsala. Muna gyara shi."
+  },
+  "cta": {
+    "join_now": "Shiga Yanzu, Odogwu",
+    "play_now": "Wasa Yanzu – Kada ka yi jinkiri",
+    "challenge_now": "Kalubalanci Wani",
+    "top_up": "Ƙara Kudi – Yi amfani da Standby",
+    "invite_crew": "Kira Ƙungiyarka",
+    "register_tourney": "Shiga Tournament",
+    "start_drill": "Fara Training",
+    "share_clip": "Raba Nasara ɗinka",
+    "shop_merch": "Sayi Limited Merch",
+    "see_leaderboard": "Duba Rankings",
+    "cash_out": "Cire Kudi Yanzu"
+  },
+  "marketing": {
+    "main_headline": "Rack Up. Nuna Ƙarfi. Ka zama Odogwu.",
+    "sub_headline": "Ƙwarewa fiye da magana. Nuna shi a tebur.",
+    "download_cta": "Fara a ONESHOT Web — inda legends suke farawa.",
+    "promo_banner": "Wasa wannan mako, sami bonus rewards.",
+    "referral": "Kira ƙungiyarka, sami kudi tare.",
+    "social_proof": "Fiye da {number} Odogwu & Sarauniya suna wasa yanzu.",
+    "testimonial_1": "\"ONESHOT ya canza wasan na. Ina samun nasara mai kyau.\" – Tunde",
+    "testimonial_2": "\"Ƙungiyata tana mulkin titi. Muna ci koyaushe.\" – Ada",
+    "limited_offer": "Limited offer: Double XP ga sababbi. Shiga yanzu."
+  },
+  "gamification": {
+    "xp_gain": "+{xp} XP – Level ɗinka yana haɓaka.",
+    "level_up": "Level Up! Ka na haɓaka.",
+    "badge_earned": "Badge an buɗe: {badge}",
+    "streak_on": "Streak yana raye — kiyaye shi!",
+    "complete_quest": "Quest ya ƙare. Sami reward.",
+    "daily_quest": "Matsala Yau: {quest}",
+    "season_pass": "Buɗe Season Pass — Ƙarin rewards suna nan!"
+  },
+  "safety": {
+    "report_user": "Report player – ka sa wasan ya zama mai kyau.",
+    "block_user": "Toshe Wannan Player",
+    "safe_venue": "Venue An Tabbatar da Aminci",
+    "emergency": "Emergency? Kira staff na venue da sauri."
+  },
+  "support": {
+    "help_headline": "Kana buƙatar taimako? Muna da ka.",
+    "faq": "Duba FAQ",
+    "contact_support": "Kira Support",
+    "report_issue": "Report Matsala",
+    "chat_with_us": "Chat da Mu",
+    "feedback": "Aika Feedback – Muna sauraro."
+  },
+  "legal": {
+    "tos": "Da zarar ka yi amfani da ONESHOT, ka yarda da Terms of Service.",
+    "privacy": "Data ɗinka yana cikin aminci a hannunmu.",
+    "age_gate": "Ba za ka iya wasa don stakes ba idan ka ƙasa 18."
+  },
+  "offline": {
+    "offline_mode": "Babu net? Tafi Practice mode.",
+    "reconnect": "Ana haɗawa kuma…"
+  },
+  "data_saver": {
+    "activate": "Data yana raguwa? Tafi Data Saver mode.",
+    "activated": "Data Saver ya kunna – wasa zai daɗe."
+  }
+}

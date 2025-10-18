@@ -1,0 +1,330 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --oneshot-bg: #0A0A0B;
+  --oneshot-card: #121214;
+  --oneshot-primary: #00FF66;
+  --oneshot-danger: #FF3B3B;
+  --oneshot-accent: #FFB86B;
+  --oneshot-gold: #FFD700;
+  --oneshot-text: #FFF;
+  --oneshot-text-muted: #B3B3B3;
+  --oneshot-success: #00FF66;
+  --oneshot-warning: #FFB86B;
+  --oneshot-info: #00BFFF;
+  --oneshot-purple: #8B5CF6;
+  --oneshot-pink: #EC4899;
+  --oneshot-cyan: #06B6D4;
+  
+  /* Glassmorphism Variables */
+  --oneshot-glass: rgba(18, 18, 20, 0.8);
+  --oneshot-card-light: rgba(18, 18, 20, 0.6);
+  --oneshot-border: rgba(255, 255, 255, 0.1);
+  --oneshot-border-light: rgba(255, 255, 255, 0.05);
+}
+
+/* Premium Typography System */
+.font-headline {
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.font-body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', 'Roboto Mono', monospace;
+  font-weight: 500;
+}
+
+/* Glassmorphism Effects */
+.bg-oneshot-glass {
+  background-color: var(--oneshot-glass);
+}
+
+.bg-oneshot-card-light {
+  background-color: var(--oneshot-card-light);
+}
+
+.border-oneshot-border {
+  border-color: var(--oneshot-border);
+}
+
+.border-oneshot-border-light {
+  border-color: var(--oneshot-border-light);
+}
+
+.shadow-glass {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 
+              0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.shadow-glass-hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 
+              0 0 0 1px rgba(255, 255, 255, 0.1),
+              0 0 20px rgba(0, 255, 102, 0.1);
+}
+
+.backdrop-blur-xs {
+  backdrop-filter: blur(2px);
+}
+
+.backdrop-blur-sm {
+  backdrop-filter: blur(4px);
+}
+
+.backdrop-blur-md {
+  backdrop-filter: blur(8px);
+}
+
+.backdrop-blur-lg {
+  backdrop-filter: blur(16px);
+}
+
+/* Premium Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 102, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(0, 255, 102, 0.6); }
+}
+
+@keyframes slide-up {
+  from { 
+    opacity: 0; 
+    transform: translateY(20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { 
+    opacity: 0; 
+    transform: scale(0.9); 
+  }
+  to { 
+    opacity: 1; 
+    transform: scale(1); 
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: calc(200px + 100%) 0; }
+}
+
+/* Naira Symbol Support */
+.naira-symbol {
+  font-family: 'system-ui', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-weight: bold;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Premium Utility Classes */
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s ease-out;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.3s ease-out;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  background-size: 200px 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Premium Glass Morphism */
+.glass {
+  background: rgba(18, 18, 20, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.backdrop-blur-sm {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.backdrop-blur {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.backdrop-blur-md {
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.backdrop-blur-lg {
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
+/* Premium Gradients */
+.gradient-primary {
+  background: linear-gradient(135deg, #00FF66 0%, #00CC52 100%);
+}
+
+.gradient-accent {
+  background: linear-gradient(135deg, #FFB86B 0%, #FF8C42 100%);
+}
+
+.gradient-gold {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+}
+
+.gradient-purple {
+  background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+}
+
+.gradient-cyan {
+  background: linear-gradient(135deg, #06B6D4 0%, #0891B2 100%);
+}
+
+.gradient-pink {
+  background: linear-gradient(135deg, #EC4899 0%, #DB2777 100%);
+}
+
+/* Premium Shadows */
+.shadow-glow {
+  box-shadow: 0 0 20px rgba(0, 255, 102, 0.3);
+}
+
+.shadow-glow-accent {
+  box-shadow: 0 0 20px rgba(255, 184, 107, 0.3);
+}
+
+.shadow-glow-gold {
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+/* Premium Hover Effects */
+.hover-lift {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.hover-glow {
+  transition: all 0.3s ease;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 30px rgba(0, 255, 102, 0.4);
+}
+
+/* Premium Text Effects */
+.text-gradient {
+  background: linear-gradient(135deg, #00FF66 0%, #FFB86B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-glow {
+  text-shadow: 0 0 10px rgba(0, 255, 102, 0.5);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--oneshot-bg);
+  color: var(--oneshot-text);
+  line-height: 1.6;
+}
+
+code {
+  font-family: 'JetBrains Mono', 'Roboto Mono', source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Premium Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--oneshot-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--oneshot-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00CC52;
+}
+
+/* Premium Selection */
+::selection {
+  background: rgba(0, 255, 102, 0.3);
+  color: var(--oneshot-text);
+}
+
+/* Premium Focus States */
+.focus-ring {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 255, 102, 0.3);
+}
+
+/* Premium Loading States */
+.skeleton {
+  background: linear-gradient(90deg, #121214 25%, #1a1a1c 50%, #121214 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}

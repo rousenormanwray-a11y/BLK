@@ -1,0 +1,228 @@
+{
+  "global": {
+    "app_name": "ONESHOT",
+    "brand_slogan": "Shot kan. Odogwu kan.",
+    "welcome": "Odogwu nla, tabili rẹ n duro de ọ.",
+    "lets_go": "Jẹ ká lọ!",
+    "cancel": "Fagilee",
+    "close": "Pa",
+    "continue": "Tẹsiwaju",
+    "save": "Fipamọ",
+    "back": "Pada"
+  },
+  "auth": {
+    "onboarding_headline": "Ere n wo ọ. Fi agbara rẹ han Odogwu.",
+    "onboarding_sub": "Ko si alailagbara nibi — awọn oṣere nikan. Kini orukọ rẹ?",
+    "otp_prompt": "Tẹ koodu ti a rán ọ. Yara!",
+    "otp_error": "Koodu ko tọ. Gbiyanju lẹẹkansi.",
+    "nickname_prompt": "Yan orukọ to le ṣe ọ han. Jẹ Odogwu.",
+    "avatar_prompt": "Yan avatar rẹ. Jẹ ki gbogbo eniyan mọ pe o de.",
+    "calibration_intro": "Gbona: ṣe 10 bọọlu. Jẹ ká ri agbara rẹ.",
+    "calibration_done": "Calibration pari. O setan.",
+    "login_cta": "Wọle sinu Arena",
+    "signup_cta": "Forukọsilẹ & Gba ipo rẹ",
+    "phone_required": "Tẹ nọmba foonu rẹ",
+    "phone_invalid": "Tẹ nọmba foonu Naijiria to tọ",
+    "otp_required": "Tẹ koodu ijẹrisi",
+    "otp_invalid": "Tẹ koodu 6-digit to tọ",
+    "otp_send_failed": "Ko ran OTP",
+    "otp_send_error": "Ko ran OTP. Gbiyanju lẹẹkansi.",
+    "verification_failed": "Ijẹrisi kuna. Gbiyanju lẹẹkansi.",
+    "sending": "N ran...",
+    "send_code": "Ran Koodu",
+    "verifying": "N ijẹrisi..."
+  },
+  "navigation": {
+    "home": "Home",
+    "challenges": "Challenges",
+    "tournaments": "Tournaments",
+    "crews": "Crews",
+    "profile": "Profile",
+    "wallet": "Wallet",
+    "venues": "Venues",
+    "chat": "Chat",
+    "notifications": "Notifications",
+    "settings": "Settings",
+    "more": "More",
+    "console": "Console"
+  },
+  "dashboard": {
+    "celebration_win": "O ṣẹgun! O dara, ọmọ mi!",
+    "celebration_achievement": "Aṣeyọri tuntun ti ṣii! O ga pupọ!",
+    "celebration_levelup": "Level up! O n dara sii!",
+    "admin_panel": "Admin Panel",
+    "attendant_console": "Attendant Console",
+    "agent_dashboard": "Agent Dashboard"
+  },
+  "home": {
+    "dashboard_greet": "Bawo ni {nickname}? Ọjọ rẹ ni loni!",
+    "wallet_balance": "Ibi owo",
+    "wallet_topup": "Fikun-un Owo",
+    "wallet_withdraw": "Yọ Owo",
+    "quick_play": "Ere Kiakia",
+    "join_crew": "Darapọ mọ Ẹgbẹ",
+    "view_leaderboard": "Wo Awọn Ti o Ga julọ",
+    "book_table": "Gba Tabili",
+    "challenge_someone": "Pe Ẹni kan",
+    "feed_title": "Hype Feed",
+    "feed_empty": "Ko si ohun ti o ṣẹlẹ? Ṣe e ti tirẹ!"
+  },
+  "booking": {
+    "calendar_title": "Yan akoko rẹ — ma ṣe pẹ.",
+    "slot_booked": "Tabili ti fipamọ. Ri ọ ni {time}.",
+    "booking_confirm": "Jẹrisi Ifiweranṣẹ",
+    "booking_success": "Ti jẹrisi! Tabili rẹ n duro.",
+    "booking_fail": "Ifiweranṣẹ kuna. Gbiyanju lẹẹkansi.",
+    "waitlist_join": "Gbogbo tabili kun? Darapọ mọ atokọ ifiṣura — a yoo pe ọ.",
+    "upsell_pro_cue": "Ṣe imudojuiwọn si Pro Cue fun ₦{amount}",
+    "upsell_night_owl": "Special Night Owl – 15% ẹdinwo lẹhin 10PM",
+    "qr_ticket": "Fi QR han ni ilẹkun. Tabili rẹ n duro."
+  },
+  "wallet": {
+    "fund_wallet": "Fi owo kun nipasẹ Paystack, Flutterwave, tabi Monnify.",
+    "choose_amount": "Meloo ni o fẹ fi kun?",
+    "withdraw_cash": "Yọ Ere Rẹ",
+    "transfer_user": "Firanṣẹ Owo si Ẹnikan",
+    "transaction_history": "Wo Awọn Iṣowo rẹ",
+    "payment_success": "Wallet kun. O setan!",
+    "payment_failed": "Sanwo kuna. Gbiyanju lẹẹkansi.",
+    "no_data": "Ko si data? Lo USSD tabi SMS.",
+    "rate_limit": "Duro fun igba diẹ — akoko rẹ n bọ.",
+    "escrow_notice": "Owo ti dina fun challenge. Olugba naa ni yoo gba."
+  },
+  "challenge": {
+    "challenge_title": "Ṣe Challenge",
+    "pick_opponent": "Ta ni iwọ yoo pe?",
+    "stake_prompt": "Meloo ni stake?",
+    "insurance_toggle": "Fi Insurance kun (bí ohun kan ba ṣẹlẹ)",
+    "challenge_sent": "Challenge ti rán. A n duro de idahun.",
+    "challenge_received": "{name} ti pe ọ. Ṣe iwọ yoo gba tabi yọ?",
+    "accept": "Gba & Ṣere",
+    "decline": "Kọ",
+    "counter": "Yi Offer pada",
+    "pending": "Nduro fun alatako…",
+    "in_play": "Ere ti bẹrẹ!",
+    "completed": "Match ti pari. Olugba yoo gba gbogbo nkan.",
+    "disputed": "Iṣoro waye. Admin n ṣayẹwo.",
+    "expired": "Challenge ti pari. Gbiyanju miiran.",
+    "result_win": "O ṣẹgun! Gba ere rẹ.",
+    "result_lose": "O padanu. Pada pẹlu agbara.",
+    "challenge_history": "Wo Awọn Challenge ti kọja"
+  },
+  "crew": {
+    "crew_home": "Ẹgbẹ rẹ",
+    "join_crew": "Darapọ mọ Ẹgbẹ",
+    "create_crew": "Ṣẹda Ẹgbẹ rẹ",
+    "crew_war": "Bẹrẹ Ogun Ẹgbẹ",
+    "crew_leaderboard": "Awọn Ẹgbẹ Top",
+    "invite_friends": "Pe Awọn Ọrẹ",
+    "crew_feed": "Banter Ẹgbẹ",
+    "crew_chat": "Chat Ẹgbẹ",
+    "crew_perks": "Ṣii Awọn Anfaani Ẹgbẹ",
+    "crew_challenge": "Pe Ẹgbẹ Miran"
+  },
+  "tournament": {
+    "tournament_list": "Gbogbo Idije",
+    "register": "Forukọsilẹ Bayi",
+    "bracket_view": "Wo Bracket",
+    "live_updates": "Awọn Ami Ẹsẹ laaye",
+    "winner_announcement": "Odogwu to ṣẹgun: {name} — Iyin fun un!",
+    "tourney_leaderboard": "Awọn ipo Idije",
+    "tourney_joined": "O ti darapọ. Setan!",
+    "tourney_full": "Idije kun. Gbiyanju ekeji."
+  },
+  "shotlab": {
+    "practice_mode": "Ipo Iṣe – Mu agbara rẹ pọ si.",
+    "start_drill": "Bẹrẹ Drill",
+    "drill_locked": "Ti dina. Ṣii fun ipele to gaju.",
+    "drill_completed": "Drill ti pari. Wo awọn iṣiro rẹ.",
+    "drill_leaderboard": "Jagoran ShotLab",
+    "paid_drill": "Pro Drill – Ṣii awọn ilana to gaju."
+  },
+  "feed": {
+    "clips_feed": "Clips & Highlights",
+    "share_clip": "Pin si WhatsApp, IG, tabi TikTok",
+    "no_clips": "Ko si clips. Ṣe tirẹ.",
+    "like_clip": "Fẹran Clip yi",
+    "report_clip": "Jabọ akoonu ti ko tọ"
+  },
+  "notifications": {
+    "new_challenge": "Challenge tuntun lati ọdọ {name}. Ma sa!",
+    "challenge_accepted": "Challenge ti gba. Ere ti bẹrẹ!",
+    "challenge_declined": "Challenge ti kọ.",
+    "booking_reminder": "Tabili rẹ setan ni {time}. Ma pẹ!",
+    "wallet_funded": "Wallet kun. O setan.",
+    "result_update": "Abajade match: {result}. Otito ni.",
+    "crew_invite": "A pe ọ lati darapọ mọ {crew}.",
+    "promo_alert": "Ipolowo: {promo_detail}",
+    "tourney_reminder": "Idije rẹ yoo bẹrẹ laipẹ!"
+  },
+  "error": {
+    "network_down": "Network ni iṣoro. A n gbiyanju lẹẹkansi.",
+    "retry": "Gbiyanju lẹẹkansi",
+    "unexpected": "Ohun kan ti ko dara ṣẹlẹ. Gbiyanju lẹẹkansi.",
+    "form_error": "Yọ awọn aṣiṣe kuro ki o tẹ lẹẹkansi.",
+    "not_found": "Oju-iwe ko wa. Gbiyanju lẹẹkansi.",
+    "server_error": "Server ni iṣoro. A n ṣatunṣe rẹ."
+  },
+  "cta": {
+    "join_now": "Darapọ Bayi, Odogwu",
+    "play_now": "Ṣere Bayi – Ma ṣe pẹ",
+    "challenge_now": "Pe Ẹnikan",
+    "top_up": "Fikun-un – Lo Standby",
+    "invite_crew": "Pe Ẹgbẹ rẹ",
+    "register_tourney": "Darapọ mọ Tournament",
+    "start_drill": "Bẹrẹ Training",
+    "share_clip": "Pin Iṣẹgun rẹ",
+    "shop_merch": "Ra Limited Merch",
+    "see_leaderboard": "Wo Awọn Ipo",
+    "cash_out": "Yọ Owo Bayi"
+  },
+  "marketing": {
+    "main_headline": "Rack Up. Fi Agbara Han. Jẹ Odogwu.",
+    "sub_headline": "Agbara ju ọrọ lọ. Fi han ni tabili.",
+    "download_cta": "Bẹrẹ ni ONESHOT Web — ibi ti awọn legend ti bẹrẹ.",
+    "promo_banner": "Ṣere ọsẹ yi, gba bonus rewards.",
+    "referral": "Pe ẹgbẹ rẹ, gba owo pẹlu.",
+    "social_proof": "Ju {number} Odogwu & Awọn Olori ti n ṣere bayi.",
+    "testimonial_1": "\"ONESHOT yi ere mi pada. Mo n gba awọn iṣẹgun mímọ.\" – Tunde",
+    "testimonial_2": "\"Ẹgbẹ mi n ṣakoso ọna. A n ṣẹgun nigbagbogbo.\" – Ada",
+    "limited_offer": "Limited offer: Double XP fun awọn tuntun. Darapọ bayi."
+  },
+  "gamification": {
+    "xp_gain": "+{xp} XP – Level rẹ n ga.",
+    "level_up": "Level Up! O n ga.",
+    "badge_earned": "Badge ti ṣii: {badge}",
+    "streak_on": "Streak n gbe — gba a!",
+    "complete_quest": "Quest ti pari. Gba reward.",
+    "daily_quest": "Iṣoro Loni: {quest}",
+    "season_pass": "Ṣii Season Pass — Awọn reward diẹ sii wa!"
+  },
+  "safety": {
+    "report_user": "Jabọ player – ṣe ki ere jẹ mímọ.",
+    "block_user": "Dina Player yii",
+    "safe_venue": "Venue Ti A Jẹrisi Ailewu",
+    "emergency": "Emergency? Pe awọn oṣiṣẹ venue ni kiakia."
+  },
+  "support": {
+    "help_headline": "O nilo iranlọwọ? A ni ọ.",
+    "faq": "Wo FAQ",
+    "contact_support": "Pe Support",
+    "report_issue": "Jabọ Iṣoro",
+    "chat_with_us": "Chat Pẹlu Wa",
+    "feedback": "Firanṣẹ Feedback – A n gbọ."
+  },
+  "legal": {
+    "tos": "Ni kete ti o lo ONESHOT, o gba awọn Terms of Service.",
+    "privacy": "Data rẹ wa ni ailewu ni ọwọ wa.",
+    "age_gate": "O ko le ṣere fun stakes ti o ba kere ju 18."
+  },
+  "offline": {
+    "offline_mode": "Ko si net? Lọ si Practice mode.",
+    "reconnect": "N sopọ lẹẹkansi…"
+  },
+  "data_saver": {
+    "activate": "Data n dinku? Lọ si Data Saver mode.",
+    "activated": "Data Saver ti mu — ere yoo gun."
+  }
+}

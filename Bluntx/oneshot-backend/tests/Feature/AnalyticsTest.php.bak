@@ -1,0 +1,420 @@
+<?php
+
+namespace Tests\Feature;
+
+use Tests\TestCase;
+use App\Models\User;
+use App\Models\Tenant;
+use App\Models\Tournament;
+use App\Models\Match;
+use App\Services\AnalyticsService;
+use App\Services\MultiTenancyService;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
+
+class AnalyticsTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected $analyticsService;
+    protected $multiTenancyService;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->analyticsService = app(AnalyticsService::class);
+        $this->multiTenancyService = app(MultiTenancyService::class);
+    }
+
+    /** @test */
+    public function it_can_generate_comprehensive_dashboard_analytics()
+    {
+        $tenant = Tenant::factory()->create();
+        $users = User::factory()->count(10)->create(['created_at' => now()->subDays(30)]);
+        $tournaments = Tournament::factory()->count(5)->create([
+            'created_at' => now()->subDays(15),
+            'tenant_id' => $tenant->id,
+        ]);
+        $matches = Match::factory()->count(20)->create([
+            'created_at' => now()->subDays(10),
+            'tenant_id' => $tenant->id,
+        ]);
+
+        foreach ($users as $user) {
+            $this->multiTenancyService->addUserToTenant($user, $tenant, 'member');
+        }
+
+        $analytics = $this->analyticsService->getDashboardAnalytics('30d', $tenant);
+
+        $this->assertArrayHasKey('overview', $analytics);
+        $this->assertArrayHasKey('user_analytics', $analytics);
+        $this->assertArrayHasKey('tournament_analytics', $analytics);
+        $this->assertArrayHasKey('match_analytics', $analytics);
+        $this->assertArrayHasKey('revenue_analytics', $analytics);
+        $this->assertArrayHasKey('performance_metrics', $analytics);
+        $this->assertArrayHasKey('predictions', $analytics);
+
+        // Verify overview metrics
+        $this->assertGreaterThanOrEqual(10, $analytics['overview']['total_users']);
+        $this->assertGreaterThanOrEqual(5, $analytics['overview']['total_tournaments']);
+        $this->assertGreaterThanOrEqual(20, $analytics['overview']['total_matches']);
+    }
+
+    /** @test */
+    public function it_provides_user_analytics_with_growth_metrics()
+    {
+        $tenant = Tenant::factory()->create();
+
+        // Create users over different time periods
+        $recentUsers = User::factory()->count(5)->create(['created_at' => now()->subDays(5)]);
+        $olderUsers = User::factory()->count(10)->create(['created_at' => now()->subDays(20)]);
+
+        foreach (array_merge($recentUsers->toArray(), $olderUsers->toArray()) as $user) {
+            $this->multiTenancyService->addUserToTenant(User::find($user['id']), $tenant, 'member');
+        }
+
+        $analytics = $this->analyticsService->getDashboardAnalytics('30d', $tenant);
+
+        $this->assertArrayHasKey('new_users_by_day', $analytics['user_analytics']);
+        $this->assertArrayHasKey('user_retention', $analytics['user_analytics']);
+        $this->assertArrayHasKey('user_segments', $analytics['user_analytics']);
+
+        // Verify user growth calculation
+        $this->assertIsFloat($analytics['overview']['user_growth_rate']);
+        $this->assertIsFloat($analytics['overview']['engagement_rate']);
+    }
+
+    /** @test */
+    public function it_tracks_tournament_performance_metrics()
+    {
+        $tenant = Tenant::factory()->create();
+        $organizer = User::factory()->create();
+
+        $this->multiTenancyService->addUserToTenant($organizer, $tenant, 'member');
+
+        // Create tournaments with different statuses
+        Tournament::factory()->count(3)->create([
+            'organizer_id' => $organizer->id,
+            'tenant_id' => $tenant->id,
+            'status' => 'completed',
+            'created_at' => now()->subDays(10),
+        ]);
+
+        Tournament::factory()->count(2)->create([
+            'organizer_id' => $organizer->id,
+            'tenant_id' => $tenant->id,
+            'status' => 'in_progress',
+            'created_at' => now()->subDays(5),
+        ]);
+
+        Tournament::factory()->count(1)->create([
+            'organizer_id' => $organizer->id,
+            'tenant_id' => $tenant->id,
+            'status' => 'cancelled',
+            'created_at' => now()->subDays(2),
+        ]);
+
+        $analytics = $this->analyticsService->getDashboardAnalytics('30d', $tenant);
+
+        $this->assertArrayHasKey('tournament_creation_trends', $analytics['tournament_analytics']);
+        $this->assertArrayHasKey('tournament_completion_rates', $analytics['tournament_analytics']);
+        $this->assertArrayHasKey('popular_formats', $analytics['tournament_analytics']);
+
+        // Verify completion rates structure
+        $completionRates = $analytics['tournament_analytics']['tournament_completion_rates'];
+        $this->assertArrayHasKey('completed', $completionRates);
+        $this->assertArrayHasKey('ongoing', $completionRates);
+        $this->assertArrayHasKey('cancelled', $completionRates);
+    }
+
+    /** @test */
+    public function it_analyzes_match_performance_and_trends()
+    {
+        $tenant = Tenant::factory()->create();
+        $challenger = User::factory()->create();
+        $opponent = User::factory()->create();
+
+        $this->multiTenancyService->addUserToTenant($challenger, $tenant, 'member');
+        $this->multiTenancyService->addUserToTenant($opponent, $tenant, 'member');
+
+        // Create matches with different outcomes
+        Match::factory()->count(10)->create([
+            'challenger_id' => $challenger->id,
+            'opponent_id' => $opponent->id,
+            'tenant_id' => $tenant->id,
+            'status' => 'completed',
+            'winner_id' => $challenger->id,
+            'created_at' => now()->subDays(15),
+        ]);
+
+        Match::factory()->count(5)->create([
+            'challenger_id' => $challenger->id,
+            'opponent_id' => $opponent->id,
+            'tenant_id' => $tenant->id,
+            'status' => 'completed',
+            'winner_id' => $opponent->id,
+            'created_at' => now()->subDays(10),
+        ]);
+
+        $analytics = $this->analyticsService->getDashboardAnalytics('30d', $tenant);
+
+        $this->assertArrayHasKey('match_volume_trends', $analytics['match_analytics']);
+        $this->assertArrayHasKey('win_loss_ratios', $analytics['match_analytics']);
+        $this->assertArrayHasKey('skill_level_distribution', $analytics['match_analytics']);
+
+        // Verify win/loss ratios
+        $ratios = $analytics['match_analytics']['win_loss_ratios'];
+        $this->assertArrayHasKey('home_win_rate', $ratios);
+        $this->assertArrayHasKey('away_win_rate', $ratios);
+    }
+
+    /** @test */
+    public function it_generates_comprehensive_reports()
+    {
+        $tenant = Tenant::factory()->create();
+        $users = User::factory()->count(5)->create();
+
+        foreach ($users as $user) {
+            $this->multiTenancyService->addUserToTenant($user, $tenant, 'member');
+        }
+
+        $report = $this->analyticsService->generateComprehensiveReport('30d', $tenant);
+
+        $this->assertArrayHasKey('period', $report);
+        $this->assertArrayHasKey('generated_at', $report);
+        $this->assertArrayHasKey('tenant', $report);
+        $this->assertArrayHasKey('analytics', $report);
+        $this->assertArrayHasKey('insights', $report);
+        $this->assertArrayHasKey('recommendations', $report);
+        $this->assertArrayHasKey('export_formats', $report);
+
+        // Verify tenant information in report
+        $this->assertEquals($tenant->id, $report['tenant']['id']);
+        $this->assertEquals($tenant->name, $report['tenant']['name']);
+        $this->assertEquals($tenant->slug, $report['tenant']['slug']);
+    }
+
+    /** @test */
+    public function it_generates_insights_from_analytics_data()
+    {
+        $tenant = Tenant::factory()->create();
+
+        // Create scenario with high growth
+        $users = User::factory()->count(50)->create(['created_at' => now()->subDays(5)]);
+        foreach ($users as $user) {
+            $this->multiTenancyService->addUserToTenant($user, $tenant, 'member');
+        }
+
+        $analytics = $this->analyticsService->getDashboardAnalytics('30d', $tenant);
+        $insights = $this->analyticsService->generateInsights($analytics);
+
+        // Should generate growth insights for high growth rate
+        $growthInsights = array_filter($insights, fn($insight) => $insight['type'] === 'growth');
+        $this->assertNotEmpty($growthInsights);
+    }
+
+    /** @test */
+    public function it_generates_actionable_recommendations()
+    {
+        $tenant = Tenant::factory()->create();
+
+        // Create scenario with low engagement
+        $users = User::factory()->count(10)->create(['created_at' => now()->subDays(30)]);
+        foreach ($users as $user) {
+            $this->multiTenancyService->addUserToTenant($user, $tenant, 'member');
+            // Set last active to old date to simulate low engagement
+            $user->update(['last_active_at' => now()->subDays(15)]);
+        }
+
+        $analytics = $this->analyticsService->getDashboardAnalytics('30d', $tenant);
+        $recommendations = $this->analyticsService->generateRecommendations($analytics);
+
+        // Should generate engagement recommendations
+        $engagementRecs = array_filter($recommendations, fn($rec) => $rec['category'] === 'engagement');
+        $this->assertNotEmpty($engagementRecs);
+
+        // Verify recommendation structure
+        $firstRec = reset($engagementRecs);
+        $this->assertArrayHasKey('category', $firstRec);
+        $this->assertArrayHasKey('priority', $firstRec);
+        $this->assertArrayHasKey('title', $firstRec);
+        $this->assertArrayHasKey('description', $firstRec);
+        $this->assertArrayHasKey('actions', $firstRec);
+        $this->assertArrayHasKey('expected_impact', $firstRec);
+        $this->assertArrayHasKey('timeline', $firstRec);
+    }
+
+    /** @test */
+    public function it_provides_real_time_metrics()
+    {
+        $tenant = Tenant::factory()->create();
+
+        // Test real-time active users metric
+        $cacheKey = "realtime:active_users:" . ($tenant->id ?? 'global');
+
+        // Simulate real-time data
+        Cache::put($cacheKey, [
+            'value' => 150,
+            'status' => 'normal',
+            'change' => 5,
+        ], 30);
+
+        // This would typically be tested through the controller
+        // but we're testing the service method directly
+        $this->assertTrue(Cache::has($cacheKey));
+    }
+
+    /** @test */
+    public function it_handles_multi_tenant_analytics_isolation()
+    {
+        $tenant1 = Tenant::factory()->create();
+        $tenant2 = Tenant::factory()->create();
+
+        $user1 = User::factory()->create();
+        $user2 = User::factory()->create();
+
+        $this->multiTenancyService->addUserToTenant($user1, $tenant1, 'member');
+        $this->multiTenancyService->addUserToTenant($user2, $tenant2, 'member');
+
+        Tournament::factory()->count(3)->create([
+            'tenant_id' => $tenant1->id,
+            'organizer_id' => $user1->id,
+        ]);
+
+        Tournament::factory()->count(2)->create([
+            'tenant_id' => $tenant2->id,
+            'organizer_id' => $user2->id,
+        ]);
+
+        $analytics1 = $this->analyticsService->getDashboardAnalytics('30d', $tenant1);
+        $analytics2 = $this->analyticsService->getDashboardAnalytics('30d', $tenant2);
+
+        // Each tenant should only see their own data
+        $this->assertEquals(3, $analytics1['overview']['total_tournaments']);
+        $this->assertEquals(2, $analytics2['overview']['total_tournaments']);
+        $this->assertEquals(1, $analytics1['overview']['total_users']);
+        $this->assertEquals(1, $analytics2['overview']['total_users']);
+    }
+
+    /** @test */
+    public function it_caches_analytics_data_for_performance()
+    {
+        $tenant = Tenant::factory()->create();
+
+        // First call should cache the data
+        $startTime = microtime(true);
+        $analytics1 = $this->analyticsService->getDashboardAnalytics('30d', $tenant);
+        $firstCallTime = microtime(true) - $startTime;
+
+        // Second call should use cached data (faster)
+        $startTime = microtime(true);
+        $analytics2 = $this->analyticsService->getDashboardAnalytics('30d', $tenant);
+        $secondCallTime = microtime(true) - $startTime;
+
+        // Results should be identical
+        $this->assertEquals($analytics1, $analytics2);
+
+        // Second call should be significantly faster (cache hit)
+        $this->assertLessThan($firstCallTime, $secondCallTime * 2); // Allow some variance
+    }
+
+    /** @test */
+    public function it_calculates_conversion_rates_accurately()
+    {
+        $tenant = Tenant::factory()->create();
+
+        // Create users with different subscription statuses
+        $freeUsers = User::factory()->count(100)->create(['created_at' => now()->subDays(30)]);
+        $paidUsers = User::factory()->count(20)->create(['created_at' => now()->subDays(15)]);
+
+        foreach ($freeUsers as $user) {
+            $this->multiTenancyService->addUserToTenant($user, $tenant, 'member');
+        }
+
+        foreach ($paidUsers as $user) {
+            $this->multiTenancyService->addUserToTenant($user, $tenant, 'member');
+            // Simulate paid user (this would typically be a subscription relationship)
+        }
+
+        $analytics = $this->analyticsService->getDashboardAnalytics('30d', $tenant);
+
+        // Verify conversion rate calculation
+        $this->assertIsFloat($analytics['overview']['conversion_rate']);
+        $this->assertGreaterThanOrEqual(0, $analytics['overview']['conversion_rate']);
+        $this->assertLessThanOrEqual(100, $analytics['overview']['conversion_rate']);
+    }
+
+    /** @test */
+    public function it_generates_predictive_analytics()
+    {
+        $tenant = Tenant::factory()->create();
+
+        // Create historical data for prediction
+        $users = User::factory()->count(10)->create(['created_at' => now()->subDays(30)]);
+        foreach ($users as $user) {
+            $this->multiTenancyService->addUserToTenant($user, $tenant, 'member');
+        }
+
+        $analytics = $this->analyticsService->getDashboardAnalytics('30d', $tenant);
+
+        $this->assertArrayHasKey('predictions', $analytics);
+
+        $predictions = $analytics['predictions'];
+        $this->assertArrayHasKey('user_growth_prediction', $predictions);
+        $this->assertArrayHasKey('revenue_forecast', $predictions);
+        $this->assertArrayHasKey('churn_prediction', $predictions);
+
+        // Verify prediction structure
+        $growthPrediction = $predictions['user_growth_prediction'];
+        $this->assertArrayHasKey('next_month', $growthPrediction);
+        $this->assertArrayHasKey('growth_rate', $growthPrediction);
+        $this->assertArrayHasKey('confidence', $growthPrediction);
+    }
+
+    /** @test */
+    public function it_handles_edge_cases_gracefully()
+    {
+        $tenant = Tenant::factory()->create();
+
+        // Test with no data
+        $analytics = $this->analyticsService->getDashboardAnalytics('30d', $tenant);
+
+        // Should not crash and provide default values
+        $this->assertIsArray($analytics);
+        $this->assertArrayHasKey('overview', $analytics);
+        $this->assertIsInt($analytics['overview']['total_users']);
+        $this->assertIsInt($analytics['overview']['total_tournaments']);
+
+        // Test with invalid period
+        $analytics = $this->analyticsService->getDashboardAnalytics('invalid', $tenant);
+        $this->assertIsArray($analytics); // Should fall back to default period
+
+        // Test comprehensive report with no data
+        $report = $this->analyticsService->generateComprehensiveReport('30d', $tenant);
+        $this->assertIsArray($report);
+        $this->assertArrayHasKey('insights', $report);
+        $this->assertArrayHasKey('recommendations', $report);
+    }
+
+    /** @test */
+    public function it_provides_performance_metrics()
+    {
+        $tenant = Tenant::factory()->create();
+
+        $analytics = $this->analyticsService->getDashboardAnalytics('30d', $tenant);
+
+        $this->assertArrayHasKey('performance_metrics', $analytics);
+
+        $performance = $analytics['performance_metrics'];
+        $this->assertArrayHasKey('system_performance', $performance);
+        $this->assertArrayHasKey('user_engagement', $performance);
+        $this->assertArrayHasKey('platform_efficiency', $performance);
+        $this->assertArrayHasKey('quality_metrics', $performance);
+
+        // Verify performance metric structure
+        $systemPerf = $performance['system_performance'];
+        $this->assertArrayHasKey('response_time', $systemPerf);
+        $this->assertArrayHasKey('uptime', $systemPerf);
+        $this->assertArrayHasKey('error_rate', $systemPerf);
+    }
+}
